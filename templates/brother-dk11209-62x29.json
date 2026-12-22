@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "brother-dk11209-62x29",
+  "name": "Brother DK-11209 small address label 62 x 29 mm (read across the tape)",
+  "kind": "regular",
+  "status": "untested",
+  "printers": [
+    "brother-ql"
+  ],
+  "stock": "die-cut",
+  "orientation": "across",
+  "heightMm": 62,
+  "cornerRadiusMm": 2,
+  "safeMarginMm": 1.5,
+  "segments": [
+    {
+      "role": "face",
+      "lengthMm": 29
+    }
+  ]
+}

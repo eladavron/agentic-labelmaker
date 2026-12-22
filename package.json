@@ -1,0 +1,43 @@
+{
+  "name": "agentic-labelmaker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-driven label design, preview and printing for thermal label printers (Marklife, Brother, Dymo)",
+  "type": "module",
+  "bin": {
+    "labelmaker": "src/cli.mjs"
+  },
+  "scripts": {
+    "setup": "npm install && node src/cli.mjs doctor",
+    "doctor": "node src/cli.mjs doctor",
+    "lm": "node src/cli.mjs",
+    "templates": "node src/cli.mjs templates",
+    "scan": "node src/cli.mjs scan",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@expo-google-fonts/jetbrains-mono": "^0.4.1",
+    "@expo-google-fonts/roboto-condensed": "^0.4.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "@stoprocent/noble": "^2.8.0",
+    "@thermal-label/brother-ql-node": "^0.6.3",
+    "@thermal-label/contracts": "^0.6.3",
+    "@thermal-label/labelmanager-node": "^0.6.0",
+    "@thermal-label/labelwriter-node": "^0.6.4",
+    "@thermal-label/marklife-node": "^0.1.0",
+    "@thermal-label/transport": "^0.6.1",
+    "@xmldom/xmldom": "^0.9.12",
+    "commander": "^15.1.0",
+    "dejavu-fonts-ttf": "^2.37.3",
+    "sharp": "^0.35.6"
+  },
+  "optionalDependencies": {
+    "serialport": "^13.0.0",
+    "usb": "^3.3.1"
+  }
+}

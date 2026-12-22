@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/printer.schema.json",
+  "id": "marklife-p12",
+  "name": "Marklife P12",
+  "status": "expected",
+  "driver": "marklife-l11-ble",
+  "family": "marklife",
+  "deviceKey": "P12",
+  "dotsPerMm": 8,
+  "headDots": 96,
+  "ble": {
+    "namePrefixes": [
+      "P12"
+    ],
+    "service": "ff00",
+    "tx": "ff02",
+    "rx": "ff01",
+    "cx": "ff03",
+    "packetSize": 90,
+    "packetDelayMs": 30
+  },
+  "density": {
+    "command": "thickness",
+    "default": 2,
+    "min": 1,
+    "max": 3
+  },
+  "sync": "blank-print",
+  "notes": "Same L11 protocol as the P15 (verified upstream by thermoprint/thermal-label); not yet printed with this repo."
+}

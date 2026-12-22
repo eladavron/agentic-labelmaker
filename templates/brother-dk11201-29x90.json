@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "brother-dk11201-29x90",
+  "name": "Brother DK-11201 address label 29 x 90 mm",
+  "kind": "regular",
+  "status": "untested",
+  "printers": [
+    "brother-ql"
+  ],
+  "stock": "die-cut",
+  "heightMm": 29,
+  "cornerRadiusMm": 2,
+  "safeMarginMm": 1.5,
+  "driverMedia": {
+    "brother-ql": 271
+  },
+  "segments": [
+    {
+      "role": "face",
+      "lengthMm": 90
+    }
+  ]
+}

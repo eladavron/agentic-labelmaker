@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "gap-30x12",
+  "name": "Regular 30 x 12 mm",
+  "kind": "regular",
+  "status": "untested",
+  "printers": [
+    "marklife-p15",
+    "marklife-p12"
+  ],
+  "stock": "die-cut",
+  "heightMm": 12,
+  "cornerRadiusMm": 1.5,
+  "safeMarginMm": 1,
+  "segments": [
+    {
+      "role": "face",
+      "lengthMm": 30
+    }
+  ]
+}

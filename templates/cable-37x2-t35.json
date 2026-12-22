@@ -1,0 +1,28 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "cable-37x2-t35",
+  "name": "Cable flag: 2 x 37 mm faces + 35 mm tail, 12.5 mm high (109 mm total)",
+  "kind": "cable",
+  "status": "verified",
+  "printers": [
+    "marklife-p15",
+    "marklife-p12"
+  ],
+  "stock": "die-cut",
+  "heightMm": 12.5,
+  "cornerRadiusMm": 1.5,
+  "safeMarginMm": 1.5,
+  "segments": [
+    {
+      "role": "face",
+      "lengthMm": 37,
+      "repeat": 2
+    },
+    {
+      "role": "tail",
+      "lengthMm": 35,
+      "heightMm": 7
+    }
+  ],
+  "notes": "Marklife-style P-shaped cable labels. Label part exits first; both faces get the same design so the folded flag reads from both sides. Calibrated on a Marklife P15."
+}

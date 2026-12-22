@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/printer.schema.json",
+  "id": "marklife-p15",
+  "name": "Marklife P15 (also P15S, P7 and other L11 whitelabels)",
+  "status": "verified",
+  "verifiedFirmware": "1.0.18",
+  "driver": "marklife-l11-ble",
+  "family": "marklife",
+  "deviceKey": "P15",
+  "dotsPerMm": 8,
+  "headDots": 96,
+  "ble": {
+    "namePrefixes": [
+      "P15",
+      "P15S",
+      "P7",
+      "LP15"
+    ],
+    "service": "ff00",
+    "tx": "ff02",
+    "rx": "ff01",
+    "cx": "ff03",
+    "packetSize": 95,
+    "packetDelayMs": 30
+  },
+  "density": {
+    "command": "thickness",
+    "default": 2,
+    "min": 1,
+    "max": 3
+  },
+  "sync": "blank-print",
+  "notes": "Print starts ~0.5 mm after the label edge (calibrate with feedOffsetMm). First label after loading a roll needs `sync`."
+}

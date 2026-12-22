@@ -1,0 +1,24 @@
+{
+  "$schema": "./schemas/config.schema.json",
+  "printer": {
+    "profile": "marklife-p15",
+    "name": "P15_XXXX_BLE",
+    "feedOffsetMm": 0,
+    "crossOffsetMm": 0
+  },
+  "rolls": [
+    {
+      "template": "gap-40x12",
+      "colors": [
+        "white"
+      ]
+    },
+    {
+      "template": "cable-37x2-t35",
+      "colors": [
+        "white",
+        "yellow"
+      ]
+    }
+  ]
+}

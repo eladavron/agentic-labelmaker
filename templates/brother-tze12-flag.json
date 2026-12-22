@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "brother-tze12-flag",
+  "name": "Brother TZe 12 mm cable flag: 30 mm face + 20 mm wrap + 30 mm face (continuous tape)",
+  "kind": "cable",
+  "status": "untested",
+  "printers": [
+    "brother-ql"
+  ],
+  "stock": "continuous",
+  "heightMm": 12,
+  "cornerRadiusMm": 0,
+  "safeMarginMm": 1,
+  "gapMm": 4,
+  "driverMedia": {
+    "brother-ql": 404
+  },
+  "segments": [
+    {
+      "role": "face",
+      "lengthMm": 30
+    },
+    {
+      "role": "blank",
+      "lengthMm": 20
+    },
+    {
+      "role": "face",
+      "lengthMm": 30
+    }
+  ],
+  "notes": "Wrap the blank middle around the cable and stick the two faces back-to-back. Set the blank length to roughly the cable circumference."
+}

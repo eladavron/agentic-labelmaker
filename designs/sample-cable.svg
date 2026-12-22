@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="37mm" height="12.5mm" viewBox="0 0 37 12.5"
+     data-template="cable-37x2-t35" data-color="yellow">
+  <!--
+    Cable flag: 2 x 37 mm faces + 35 mm tail, 12.5 mm high (109 mm total)
+    Face: 37 x 12.5 mm (1 user unit = 1 mm). This face is printed on all 2 faces.
+    Safe area: x 1.5..35.5, y 1.5..11. Black = ink; anything lighter than 50% grey is blank.
+  -->
+  <text x="18.5" y="6.25" font-family="Arial" font-weight="bold" font-size="6.3"
+        text-anchor="middle" dominant-baseline="central">NAS-01</text>
+</svg>

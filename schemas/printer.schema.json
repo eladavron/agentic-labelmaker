@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Printer profile",
+  "description": "One file per printer model in printers/. Any @thermal-label device can also be used without a profile (see README).",
+  "type": "object",
+  "required": ["id", "name", "driver"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string" },
+    "status": { "enum": ["verified", "expected", "untested"], "default": "untested", "description": "verified = printed with this repo on real hardware." },
+    "verifiedFirmware": { "type": "string" },
+    "driver": { "enum": ["marklife-l11-ble", "thermal-label"], "description": "marklife-l11-ble = built-in Bluetooth LE driver for the Marklife L11 family. thermal-label = any @thermal-label/* driver." },
+    "family": { "enum": ["marklife", "brother-ql", "labelwriter", "labelmanager"], "description": "thermal-label driver family." },
+    "deviceKey": { "type": "string", "description": "thermal-label registry key (run `labelmaker printers --all`)." },
+    "dotsPerMm": { "type": "number", "description": "Print resolution (203 dpi = 8). Taken from the thermal-label registry when omitted." },
+    "headDots": { "type": "integer", "description": "Printable dots across the head. Content outside this band is flagged in previews." },
+    "leadingEdge": { "enum": ["left", "right"], "default": "left", "description": "Optional, cosmetic: which end of the label (the one that left the printer first) is on the left in previews. 'right' also turns each face's content 180° so it reads upright that way. Only matters if you always read labels from one side; print positions are unaffected." },
+    "ble": {
+      "type": "object",
+      "description": "Bluetooth LE GATT settings (built-in BLE transport).",
+      "properties": {
+        "namePrefixes": { "type": "array", "items": { "type": "string" } },
+        "service": { "type": "string" },
+        "tx": { "type": "string" },
+        "rx": { "type": "string" },
+        "cx": { "type": "string", "description": "Optional credit/flow-control characteristic." },
+        "packetSize": { "type": "integer" },
+        "packetDelayMs": { "type": "integer" }
+      }
+    },
+    "density": {
+      "type": "object",
+      "properties": {
+        "command": { "enum": ["thickness", "density"] },
+        "default": { "type": "integer" },
+        "min": { "type": "integer" },
+        "max": { "type": "integer" }
+      }
+    },
+    "sync": { "enum": ["blank-print", "none"], "description": "How `labelmaker sync` registers to the next label after loading a roll." },
+    "connection": { "$ref": "config.schema.json#/definitions/connection" },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "white": {
+    "hex": "#ffffff"
+  },
+  "yellow": {
+    "hex": "#ffe14d"
+  },
+  "pink": {
+    "hex": "#ffb6cf"
+  },
+  "red": {
+    "hex": "#f26b6b"
+  },
+  "orange": {
+    "hex": "#ffa54d"
+  },
+  "green": {
+    "hex": "#8fd694"
+  },
+  "blue": {
+    "hex": "#7cb8f2"
+  },
+  "purple": {
+    "hex": "#c3a6f2"
+  },
+  "silver": {
+    "hex": "#d0d3d8"
+  },
+  "transparent": {
+    "hex": "#ffffff",
+    "pattern": "checker"
+  },
+  "holographic": {
+    "hex": "#d8d8e8",
+    "pattern": "holo"
+  }
+}

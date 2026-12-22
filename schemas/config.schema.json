@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Personal labelmaker config (labelmaker.config.json — not committed)",
+  "type": "object",
+  "required": ["printer"],
+  "definitions": {
+    "connection": {
+      "type": "object",
+      "description": "How to reach the printer. ble = built-in Bluetooth LE; usb/tcp/serial = @thermal-label transports (usb and serialport are installed as optional dependencies).",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["ble", "usb", "tcp", "serial"] },
+        "name": { "type": "string", "description": "ble: exact advertised name (e.g. P15_E15B_BLE)." },
+        "host": { "type": "string" },
+        "port": { "type": "integer" },
+        "path": { "type": "string", "description": "serial: COM3, /dev/rfcomm0, ..." },
+        "baudRate": { "type": "integer" }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "printer": {
+      "type": "object",
+      "description": "Either `profile` (a file in printers/) or `family` + `deviceKey` (any @thermal-label device).",
+      "properties": {
+        "profile": { "type": "string", "description": "Printer profile id (file name in printers/)." },
+        "family": { "enum": ["marklife", "brother-ql", "labelwriter", "labelmanager"] },
+        "deviceKey": { "type": "string" },
+        "driver": { "enum": ["marklife-l11-ble", "thermal-label"], "description": "Override the profile's driver (e.g. use thermal-label for a Marklife)." },
+        "name": { "type": "string", "description": "Shorthand for connection { type: ble, name }." },
+        "connection": { "$ref": "#/definitions/connection" },
+        "feedOffsetMm": { "type": "number", "default": 0, "description": "Calibration for every roll: shift along the tape (- = earlier)." },
+        "crossOffsetMm": { "type": "number", "default": 0, "description": "Calibration for every roll: shift across the tape (+ = toward the bottom of the design)." },
+        "density": { "type": "integer", "description": "Default print darkness." },
+        "leadingEdge": { "enum": ["left", "right"], "description": "Optional, cosmetic: show the end that left the printer first on the right in previews (content is turned 180° to match)." }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "description": "Extra or overridden stock colors (merged over colors.json).",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["hex"],
+        "properties": { "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "pattern": { "enum": ["checker", "holo"] } }
+      }
+    },
+    "rolls": {
+      "type": "array",
+      "description": "Label stock you own. The agent offers these when you don't name a template.",
+      "items": {
+        "type": "object",
+        "required": ["template", "colors"],
+        "properties": {
+          "template": { "type": "string", "description": "Template id (file name in templates/)." },
+          "colors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "feedOffsetMm": { "type": "number", "description": "Extra calibration for this roll (added to the printer's)." },
+          "crossOffsetMm": { "type": "number" },
+          "density": { "type": "integer" },
+          "calibrated": { "type": "boolean", "description": "Set by `calibrate -t <template> --ok` once a calibration print looked right." }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Label template (physical label stock geometry)",
+  "description": "One file per label stock in templates/. Describes geometry only — which colors you own and calibration live in labelmaker.config.json.",
+  "type": "object",
+  "required": ["id", "name", "kind", "heightMm", "segments"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Unique id; must match the file name." },
+    "name": { "type": "string" },
+    "kind": { "enum": ["regular", "cable"], "description": "Purely descriptive: regular labels vs cable/flag labels." },
+    "status": { "enum": ["verified", "untested"], "default": "untested", "description": "verified = printed and calibrated on real hardware by a contributor." },
+    "printers": { "type": "array", "items": { "type": "string" }, "description": "Printer profile ids or families this stock is known to fit (informational)." },
+    "stock": { "enum": ["die-cut", "continuous"], "default": "die-cut", "description": "die-cut = individual labels on a backing (gap sensing). continuous = endless tape cut to length." },
+    "orientation": {
+      "enum": ["along", "across"],
+      "default": "along",
+      "description": "along = text runs along the tape (narrow tapes, cable labels; design is faceLength wide x heightMm tall). across = text runs across the tape (wide labels; design is heightMm wide x faceLength tall)."
+    },
+    "heightMm": { "type": "number", "description": "Label size ACROSS the tape (the print head direction)." },
+    "cornerRadiusMm": { "type": "number", "default": 1.5 },
+    "safeMarginMm": { "type": "number", "default": 1, "description": "Keep content this far from edges and fold lines." },
+    "gapMm": { "type": "number", "description": "die-cut: backing gap between labels (only needed with advance=feed). continuous: blank tape fed after the label (cut margin)." },
+    "advance": { "enum": ["gap", "feed"], "description": "After printing: gap = printer's sensor finds the next label (default for die-cut); feed = feed the rest of the label + gapMm (default for continuous)." },
+    "outline": { "type": "string", "description": "Optional SVG path data (mm; x along the tape from the leading edge, y across) for unusual die-cut shapes. Used for the preview outline instead of the segment rectangles." },
+    "driverMedia": {
+      "type": "object",
+      "description": "For @thermal-label drivers: media id / SKU / name in that family's media registry, keyed by family (e.g. { \"brother-ql\": 404 }). If omitted the driver's media is matched by size.",
+      "additionalProperties": { "type": ["string", "number"] }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Physical parts of one label in FEED ORDER (first item leaves the printer first). Shown left-to-right in previews.",
+      "items": {
+        "type": "object",
+        "required": ["role", "lengthMm"],
+        "properties": {
+          "role": { "enum": ["face", "tail", "blank"], "description": "face = printed with the design; tail/blank = never printed." },
+          "lengthMm": { "type": "number" },
+          "heightMm": { "type": "number", "description": "Optional narrower height (e.g. a cable tail), centered across the tape." },
+          "rotate": { "enum": [0, 180], "default": 0, "description": "Print this face upside down (for flags that fold along the tape)." },
+          "repeat": { "type": "integer", "minimum": 1, "description": "Shorthand: repeat this segment N times (e.g. wrap-around labels)." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

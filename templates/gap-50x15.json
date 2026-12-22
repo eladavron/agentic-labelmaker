@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "gap-50x15",
+  "name": "Regular 50 x 15 mm",
+  "kind": "regular",
+  "status": "untested",
+  "printers": [
+    "marklife-p15",
+    "marklife-p12"
+  ],
+  "stock": "die-cut",
+  "heightMm": 15,
+  "cornerRadiusMm": 1.5,
+  "safeMarginMm": 1,
+  "segments": [
+    {
+      "role": "face",
+      "lengthMm": 50
+    }
+  ]
+}

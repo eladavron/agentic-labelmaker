@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "dymo-30252-28x89",
+  "name": "Dymo 30252 address label 28 x 89 mm",
+  "kind": "regular",
+  "status": "untested",
+  "printers": ["labelwriter"],
+  "stock": "die-cut",
+  "heightMm": 28,
+  "cornerRadiusMm": 3,
+  "safeMarginMm": 1.5,
+  "segments": [{ "role": "face", "lengthMm": 89 }]
+}

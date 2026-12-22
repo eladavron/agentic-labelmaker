@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/template.schema.json",
+  "id": "gap-40x12",
+  "name": "Regular 40 x 12 mm",
+  "kind": "regular",
+  "status": "verified",
+  "printers": [
+    "marklife-p15",
+    "marklife-p12"
+  ],
+  "stock": "die-cut",
+  "heightMm": 12,
+  "cornerRadiusMm": 1.5,
+  "safeMarginMm": 1,
+  "segments": [
+    {
+      "role": "face",
+      "lengthMm": 40
+    }
+  ],
+  "notes": "Calibrated on a Marklife P15 (fw 1.0.18)."
+}
