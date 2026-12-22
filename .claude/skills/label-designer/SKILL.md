@@ -76,7 +76,7 @@ Design rules (thermal printers are 1-bit; most are 8 dots/mm, Brother QL/LabelWr
 - Center text with `text-anchor="middle" dominant-baseline="central"`; force long text to fit with `textLength="<mm>" lengthAdjust="spacingAndGlyphs"`.
 - **Multi-face labels (cable flags):** by default the design prints identically on every face. For different faces, the user/you choose names: `data-faces="front,back"` on `<svg>` and wrap face-specific content in `<g data-face="front">`; untagged content prints on all faces. Never draw on tails/blank segments — they aren't printed.
 - **Labels that read across the tape** (`orientation: across`, e.g. Brother 62×29) are designed upright at their reading size; the tool rotates them.
-- Icons: inline SVG paths. Photos/gradients: embed a `data:` URI `<image>` and preview with `--dither`.
+- Icons: inline SVG paths, or reference a local file the user provides: put it in `designs/assets/` and use `<image href="assets/logo.svg" x=".." y=".." width=".." height=".."/>` (SVG/PNG/JPEG/WebP/GIF; paths are relative to the design). Remote URLs are never fetched, so ask the user to save files locally. Photos and gradients: preview with `--dither`.
 - Batches (e.g. a set of cable labels): one SVG per label (`designs/<set>-01.svg`, ...).
 
 ## 3. Preview — always, before printing

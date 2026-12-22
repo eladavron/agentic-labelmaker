@@ -320,7 +320,7 @@ async function preview(design, o) {
 
   const printer = cfg.printer;
   const dpmm = printer.dotsPerMm;
-  const rendered = renderFaces(svg, t, printer, { dither: !!o.dither, threshold: Number(o.threshold) });
+  const rendered = renderFaces(svg, t, printer, { dither: !!o.dither, threshold: Number(o.threshold), baseDir: path.dirname(file) });
   warnings.push(...rendered.warnings);
   const strip = composeStrip(rendered.faces, t, dpmm);
   const g = geometry(t);

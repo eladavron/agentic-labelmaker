@@ -104,8 +104,9 @@ templates/*.json           shared label stock geometry — one file per label ty
 colors.json                shared stock color palette (preview only; ink is black)
 schemas/*.schema.json      JSON schemas — editors with JSON Schema support (VS Code, JetBrains, …) validate and document every field
 labelmaker.config.json     YOUR printer, calibration and the rolls you own (git-ignored)
-designs/*.svg              label designs
-out/<name>/                preview.png, print.png (exact raster), job.json, print.bin (dry run)
+designs/*.svg              YOUR label designs; logos you provide go in designs/assets/ (git-ignored)
+examples/*.svg             sample designs to copy from
+out/<name>/                generated: preview.png, print.png (exact raster), job.json, print.bin (dry run) — safe to delete
 src/                       cli.mjs, config, render, drivers/, transports/
 ```
 

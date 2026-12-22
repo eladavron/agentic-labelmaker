@@ -1,5 +1,6 @@
 node_modules/
 out/
-designs/calibrate-*.svg
+# your own designs, logos and calibration labels
+designs/
 labelmaker.config.json
 

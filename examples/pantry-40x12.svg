@@ -2,8 +2,8 @@
      data-template="gap-40x12" data-color="white">
   <!-- Regular 40 x 12 mm. Safe area: x 1..39, y 1..11. -->
   <rect x="1.2" y="1.2" width="9.6" height="9.6" rx="1.2" fill="#000"/>
-  <text x="6" y="6.2" font-family="Arial" font-weight="bold" font-size="6.5" fill="#fff"
+  <text x="6" y="6.2" font-family="Inter" font-weight="bold" font-size="6.5" fill="#fff"
         text-anchor="middle" dominant-baseline="central">P</text>
-  <text x="12.5" y="5.2" font-family="Arial" font-weight="bold" font-size="4.6">PANTRY</text>
-  <text x="12.6" y="9.8" font-family="Arial Narrow" font-size="3.2">Rice · 2026-12</text>
+  <text x="12.5" y="5.2" font-family="Inter" font-weight="bold" font-size="4.6">PANTRY</text>
+  <text x="12.6" y="9.8" font-family="Roboto Condensed" font-size="3.2">Rice · 2026-12</text>
 </svg>

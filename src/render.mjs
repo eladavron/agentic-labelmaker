@@ -1,4 +1,6 @@
 import { Resvg } from "@resvg/resvg-js";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import sharp from "sharp";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import { geometry } from "./config.mjs";
@@ -37,6 +39,34 @@ export function selectFace(svg, name) {
   walk(doc.documentElement);
   for (const n of drop) n.parentNode.removeChild(n);
   return new XMLSerializer().serializeToString(doc);
+}
+
+const MIME = { ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif" };
+
+/**
+ * Inline local `<image href="...">` files (relative to `baseDir`) as data: URIs so they render.
+ * Remote URLs are never fetched. Returns { svg, missing }.
+ */
+export function inlineImages(svg, baseDir) {
+  if (!/<image\b/i.test(svg)) return { svg, missing: [] };
+  const doc = new DOMParser({ onError: () => {} }).parseFromString(svg, "image/svg+xml");
+  const missing = [];
+  const images = doc.getElementsByTagName("image");
+  for (let i = 0; i < images.length; i++) {
+    const el = images[i];
+    const attr = el.hasAttribute("href") ? "href" : "xlink:href";
+    const href = el.getAttribute(attr);
+    if (!href || href.startsWith("data:")) continue;
+    const local = !/^[a-z][a-z0-9+.-]*:/i.test(href) || /^file:/i.test(href);
+    const file = local ? path.resolve(baseDir ?? process.cwd(), decodeURI(href.replace(/^file:\/\/\/?/i, ""))) : null;
+    const mime = file && MIME[path.extname(file).toLowerCase()];
+    if (!file || !mime || !existsSync(file)) {
+      missing.push(href);
+      continue;
+    }
+    el.setAttribute(attr, `data:${mime};base64,${readFileSync(file).toString("base64")}`);
+  }
+  return { svg: new XMLSerializer().serializeToString(doc), missing };
 }
 
 /** Rasterize an SVG to exactly w×h dots. Returns { width, height, bits } with 1 = ink. */
@@ -137,6 +167,11 @@ export function renderFaces(svg, t, printer, opts = {}) {
   const dh = Math.round(g.face.h * dpmm);
   const hints = svgHints(svg);
   const warnings = [];
+  const inlined = inlineImages(svg, opts.baseDir);
+  svg = inlined.svg;
+  for (const href of inlined.missing) {
+    warnings.push(`Image "${href}" can't be loaded (only local SVG/PNG/JPEG/WebP/GIF files, relative to the design's folder) — it won't print.`);
+  }
 
   if (hints.viewBox) {
     const want = g.face.w / g.face.h;

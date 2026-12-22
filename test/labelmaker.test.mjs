@@ -168,3 +168,23 @@ test("finds the editor's launcher next to its install before looking on PATH", a
   assert.equal(findLauncher({ ...editor, installHint: undefined }, { platform: "linux", env: { PATH: path.dirname(onPath) }, exists: (p) => p === onPath }), onPath);
   assert.equal(findLauncher(editor, { platform: "linux", env: {}, exists: () => false }), null);
 });
+
+test("local <image> files are inlined (and rendered); missing or remote images are reported", async () => {
+  const { inlineImages } = await import("../src/render.mjs");
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const path = await import("node:path");
+  const dir = mkdtempSync(path.join(tmpdir(), "lm-"));
+  writeFileSync(path.join(dir, "box.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 12.5">
+    <image href="box.svg" x="2" y="2" width="4" height="4"/>
+    <image href="nope.png" x="10" y="2" width="4" height="4"/>
+    <image href="https://example.com/x.svg" x="20" y="2" width="4" height="4"/>
+  </svg>`;
+  const { svg: out, missing } = inlineImages(svg, dir);
+  assert.match(out, /href="data:image\/svg\+xml;base64,/);
+  assert.deepEqual(missing, ["nope.png", "https://example.com/x.svg"]);
+  const { faces, warnings } = renderFaces(svg, cable, p15, { baseDir: dir });
+  assert.equal(count(faces[0]), 32 * 32);
+  assert.equal(warnings.filter((w) => w.includes("can't be loaded")).length, 2);
+});
