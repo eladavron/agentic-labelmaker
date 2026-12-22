@@ -247,3 +247,7 @@ Bundled fonts: Inter, Roboto Condensed, JetBrains Mono (SIL OFL, via `@expo-goog
 ## Credits
 
 L11 protocol notes from [tomLadder/thermoprint](https://github.com/tomLadder/thermoprint) (MIT). Printer drivers, device and media registries from the [thermal-label](https://github.com/thermal-label) project (MIT).
+
+## License
+
+[MIT](LICENSE). Bundled fonts keep their own licenses (SIL OFL for Inter, Roboto Condensed and JetBrains Mono; Bitstream Vera for DejaVu). Brand logos you place in `designs/assets/` belong to their owners and are not part of this repository.
